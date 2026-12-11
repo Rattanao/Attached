@@ -6,7 +6,7 @@
 
 - กรอก **VESSEL**, **BL NO.**, วาง **SHIPPING MARK** / **DESCRIPTION** (ข้อความ และ/หรือ รูปแคปจอ)
 - **PRINT ATTACHED** — A4 รูปแบบมาตรฐาน (VESSEL / BL NO. 11pt bold, หัวข้อ 9.7pt bold ขีดเส้นใต้, ข้อความ 9pt Times New Roman), ข้อความยาวต่อหน้าใหม่พร้อม `PAGE 1/2`
-- **SAVE PDF** — ไฟล์ `Attached <BL NO.>.pdf` ลงโฟลเดอร์ที่เลือกเท่านั้น (Chrome / Edge)
+- **SAVE PDF** — ไฟล์ `Attached <BL NO.>.pdf` · ขึ้นหน้าต่าง Save ให้เลือกที่เก็บทุกครั้ง (Chrome / Edge)
 - **Clear** — ล้าง SHIPPING MARK / DESCRIPTION (ข้อความและรูป) · VESSEL และ BL NO. จำไว้
 
 ทุกอย่างทำในเบราว์เซอร์ ไม่มีการอัปโหลด

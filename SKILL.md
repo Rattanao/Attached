@@ -1,6 +1,6 @@
 ---
 name: attached-sheet
-description: Installs and explains "ATTACHED SHEET" - a one-file offline page (Attached.html) for making the *AS PER ATTACHED SHEET* page that goes with a B/L or D/O when the SHIPPING MARK or DESCRIPTION is too long. Type VESSEL, BL NO., SHIPPING MARK and DESCRIPTION, press PRINT ATTACHED: an A4 sheet in the standard layout (VESSEL / BL NO. 11pt bold, headings 9.7pt bold underlined, text 9pt Times New Roman), long text goes on to more pages with "PAGE 1/2" at the top right. Pictures (screenshots) can go in either box; SAVE PDF writes "Attached <BL NO.>.pdf" into a chosen folder only. Works offline in Chrome or Edge; reads no portal / SVMS data and sends nothing anywhere. Use whenever the user says "attached", "ATTACHED SHEET", "AS PER ATTACHED SHEET", "ทำใบ attached", "ใบแนบ shipping mark", "description ยาวเกิน", "พิมพ์ attached", or wants a program to print the attached sheet.
+description: Installs and explains "ATTACHED SHEET" - a one-file offline page (Attached.html) for making the *AS PER ATTACHED SHEET* page that goes with a B/L or D/O when the SHIPPING MARK or DESCRIPTION is too long. Type VESSEL, BL NO., SHIPPING MARK and DESCRIPTION, press PRINT ATTACHED: an A4 sheet in the standard layout (VESSEL / BL NO. 11pt bold, headings 9.7pt bold underlined, text 9pt Times New Roman), long text goes on to more pages with "PAGE 1/2" at the top right. Pictures (screenshots) can go in either box; SAVE PDF saves "Attached <BL NO.>.pdf" where the user picks in a Save As window. Works offline in Chrome or Edge; reads no portal / SVMS data and sends nothing anywhere. Use whenever the user says "attached", "ATTACHED SHEET", "AS PER ATTACHED SHEET", "ทำใบ attached", "ใบแนบ shipping mark", "description ยาวเกิน", "พิมพ์ attached", or wants a program to print the attached sheet.
 ---
 
 # ATTACHED SHEET (offline page)
@@ -11,7 +11,7 @@ Web: https://rattanao.github.io/Attached/ (repo Rattanao/Attached = this skill f
 
 `assets/Attached.html` is the whole program: one HTML file, opened by double-click. No install, no server, no internet,
 no portal / SVMS. VESSEL and BL NO. are remembered in that browser on that PC (Clear keeps them); SHIPPING MARK, DESCRIPTION
-and pictures are not kept anywhere. SAVE PDF writes only into the folder the user picked (File System Access API).
+and pictures are not kept anywhere. SAVE PDF asks where to save every time (Save As window, showSaveFilePicker).
 
 ## Steps
 
@@ -37,10 +37,10 @@ and pictures are not kept anywhere. SAVE PDF writes only into the folder the use
    screen but shrunk to fit the column / one page; × on a thumbnail removes it. Pictures are not kept after closing.
 4. Press **PRINT ATTACHED**. A print window opens with the A4 sheet(s); in it set **Scale: Default / 100%** and print.
    Long text goes on to more pages, each with VESSEL / BL NO. and **PAGE x/N** at the top right.
-5. **SAVE PDF** writes the same sheet(s) as **`Attached <BL NO.>.pdf`** (e.g. `Attached HASLC03260602093.pdf`) into the
-   folder chosen with **Choose folder** only - never the Downloads folder. The first SAVE asks for the folder if none is
-   chosen; the folder is remembered in that browser (the browser may ask once per session to allow editing it). If the
-   file is already there it asks before replacing. BL NO. must be filled. Chrome / Edge only. The PDF pages are pictures
+5. **SAVE PDF** writes the same sheet(s) as **`Attached <BL NO.>.pdf`** (e.g. `Attached HASLC03260602093.pdf`) : every
+   press opens the Windows **Save As** window with that name filled in (starting in the last folder used); the user
+   picks the folder and presses Save - it never goes straight to Downloads. Windows asks before replacing a file;
+   Cancel = not saved. BL NO. must be filled. Chrome / Edge only. The PDF pages are pictures
    at 240 dpi (same look as the print), about 0.1-0.3 MB a page.
 6. **Clear** empties SHIPPING MARK and DESCRIPTION (text and pictures) for the next B/L; VESSEL and BL NO. stay.
 
