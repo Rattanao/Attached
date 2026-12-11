@@ -31,7 +31,7 @@ and pictures are not kept anywhere. SAVE PDF writes only into the folder the use
 1. Double-click **ATTACHED SHEET** on the Desktop (opens in the default browser, Chrome or Edge).
 2. Type **VESSEL** (e.g. `VESSEL NAME V.0000S`) and **BL NO.** - they stay filled next time; Clear does not empty them.
 3. Paste **SHIPPING MARK** and / or **DESCRIPTION** (line breaks are kept). An empty box is not printed.
-   **Pictures**: under each box is a picture area - take a screenshot (Win+Shift+S), click the area and press Ctrl+V,
+   **Pictures**: under each box is a picture area - take a screenshot (PRT SC), click the area and press Ctrl+V,
    or drag a picture file onto the box, or press **Choose file**. Ctrl+V straight into the text box also works when the
    clipboard holds only a picture (copied Excel cells stay text). Pictures print under that box's text, as big as on
    screen but shrunk to fit the column / one page; × on a thumbnail removes it. Pictures are not kept after closing.
