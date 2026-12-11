@@ -10,7 +10,7 @@ Web: https://rattanao.github.io/Attached/ (repo Rattanao/Attached = this skill f
 `assets/Attached.html` from it (replace `assets/hal-logo.png` with a `data:image/png;base64,` URI of that file).
 
 `assets/Attached.html` is the whole program: one HTML file, opened by double-click. No install, no server, no internet,
-no portal / SVMS. VESSEL and BL NO. are remembered in that browser on that PC until Clear; SHIPPING MARK, DESCRIPTION
+no portal / SVMS. VESSEL and BL NO. are remembered in that browser on that PC (Clear keeps them); SHIPPING MARK, DESCRIPTION
 and pictures are not kept anywhere. SAVE PDF writes only into the folder the user picked (File System Access API).
 
 ## Steps
@@ -29,7 +29,7 @@ and pictures are not kept anywhere. SAVE PDF writes only into the folder the use
 ## How to use (tell the user)
 
 1. Double-click **ATTACHED SHEET** on the Desktop (opens in the default browser, Chrome or Edge).
-2. Type **VESSEL** (e.g. `VESSEL NAME V.0000S`) and **BL NO.** - they stay filled next time (until Clear).
+2. Type **VESSEL** (e.g. `VESSEL NAME V.0000S`) and **BL NO.** - they stay filled next time; Clear does not empty them.
 3. Paste **SHIPPING MARK** and / or **DESCRIPTION** (line breaks are kept). An empty box is not printed.
    **Pictures**: under each box is a picture area - take a screenshot (Win+Shift+S), click the area and press Ctrl+V,
    or drag a picture file onto the box, or press **Choose file**. Ctrl+V straight into the text box also works when the
@@ -42,7 +42,7 @@ and pictures are not kept anywhere. SAVE PDF writes only into the folder the use
    chosen; the folder is remembered in that browser (the browser may ask once per session to allow editing it). If the
    file is already there it asks before replacing. BL NO. must be filled. Chrome / Edge only. The PDF pages are pictures
    at 240 dpi (same look as the print), about 0.1-0.3 MB a page.
-6. **Clear** empties everything - VESSEL, BL NO., SHIPPING MARK, DESCRIPTION and pictures (the save folder stays).
+6. **Clear** empties SHIPPING MARK and DESCRIPTION (text and pictures) for the next B/L; VESSEL and BL NO. stay.
 
 - "Allow pop-ups" message: allow pop-ups for this page in the browser (the sheet opens in a new window).
 - The printed sizes stay the same even if the browser has a large "minimum font size" setting.

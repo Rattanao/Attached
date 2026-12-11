@@ -49,7 +49,7 @@ footer a{color:var(--navy)}
 </style></head><body>
 <!-- ATTACHED SHEET maker: type VESSEL, BL NO., SHIPPING MARK and DESCRIPTION (text and / or pictures), then print, or
      save "Attached <BL NO.>.pdf" into the folder chosen with "Choose folder". Everything runs in this browser: nothing
-     is uploaded and no portal / SVMS data is read. VESSEL and BL NO. are remembered in this browser until Clear; text
+     is uploaded and no portal / SVMS data is read. VESSEL and BL NO. are remembered in this browser; text
      and pictures are not kept. The chosen save folder is remembered in this browser. -->
 <header><div class="wrap"><span class="brand"><img src="assets/hal-logo.png" alt="Heung A Line"></span><h1>ATTACHED SHEET</h1><p>ทำใบ *AS PER ATTACHED SHEET* (SHIPPING MARK / DESCRIPTION ยาวเกิน) · พิมพ์ หรือ SAVE PDF</p><span class="by">Project by Ms. Rattana Mudlae<br>Position Import DOC.</span></div></header>
 <main class="wrap"><section class="card">
@@ -68,13 +68,14 @@ footer a{color:var(--navy)}
 <div class="act"><button type="button" class="main" onclick="atPrint()">&#128424; PRINT ATTACHED</button>
 <button type="button" class="save" id="at_save" onclick="atSave()" title="Save Attached <BL NO.>.pdf into the chosen folder">&#128190; SAVE PDF</button>
 <span class="dir">Save to: <b id="at_dir">(no folder chosen yet)</b> <button type="button" onclick="atPick()">Choose folder</button></span>
-<button type="button" onclick="atClear()" title="ล้างทุกช่อง: VESSEL, BL NO., SHIPPING MARK, DESCRIPTION และรูป">Clear</button>
+<button type="button" onclick="atClear()" title="ล้าง SHIPPING MARK และ DESCRIPTION (ข้อความและรูป) · VESSEL และ BL NO. ยังจำไว้">Clear</button>
 <span class="st" id="at_st"></span>
 <span class="note">พิมพ์เฉพาะช่องที่กรอก · รูปพิมพ์ใต้ข้อความของช่องนั้น · ข้อความยาวต่อหน้าใหม่ (PAGE 1/2 …) · หน้าพิมพ์ตั้ง Scale = Default / 100%.
-SAVE PDF บันทึก <b>Attached &lt;BL NO.&gt;.pdf</b> ลงโฟลเดอร์ที่เลือกเท่านั้น (Chrome / Edge) · Clear ล้างทุกช่อง</span></div>
+SAVE PDF บันทึก <b>Attached &lt;BL NO.&gt;.pdf</b> ลงโฟลเดอร์ที่เลือกเท่านั้น (Chrome / Edge) · Clear ล้าง SHIPPING MARK / DESCRIPTION (เรือกับ BL NO. จำไว้)</span></div>
 </section>
 <details class="guide"><summary>วิธีใช้</summary><ul>
-<li>กรอก <b>VESSEL</b> และ <b>BL NO.</b> (จำไว้ให้จนกว่าจะกด Clear)</li>
+<li>กรอก <b>VESSEL</b> และ <b>BL NO.</b> (จำไว้ให้ ครั้งหน้าเปิดมายังอยู่ · Clear ไม่ลบ)</li>
+<li><b>Clear</b> ล้าง SHIPPING MARK และ DESCRIPTION (ข้อความและรูป) เพื่อทำ B/L ถัดไป · VESSEL และ BL NO. ยังอยู่</li>
 <li>วางข้อความ <b>SHIPPING MARK</b> / <b>DESCRIPTION</b> (คงการขึ้นบรรทัด) · ช่องว่างจะไม่พิมพ์</li>
 <li>ใส่รูป: แคปจอ <code>Win+Shift+S</code> → คลิกแถบ 📷 → <code>Ctrl+V</code> · ลากไฟล์มาวาง · หรือ Choose file · กด × เพื่อลบรูป</li>
 <li><b>PRINT ATTACHED</b> → หน้าต่างพิมพ์ A4 (ถ้าขึ้นว่าบล็อกป๊อปอัป ให้อนุญาตป๊อปอัปของหน้านี้)</li>
@@ -87,7 +88,7 @@ SAVE PDF บันทึก <b>Attached &lt;BL NO.&gt;.pdf</b> ลงโฟล�
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function $(i){return document.getElementById(i)}
 function atStatus(s){$('at_st').textContent=s||''}
-// VESSEL and BL NO. are remembered in this browser (localStorage) until Clear; shipping mark, description and pictures are not
+// VESSEL and BL NO. are remembered in this browser (localStorage); shipping mark, description and pictures are not
 (function(){try{var v=localStorage.getItem('att_v'),b=localStorage.getItem('att_b');
 if(v!=null)$('at_v').value=v;if(b!=null)$('at_b').value=b}catch(e){}})();
 function atKeep(){try{localStorage.setItem('att_v',$('at_v').value);localStorage.setItem('att_b',$('at_b').value)}catch(e){}}
@@ -115,9 +116,8 @@ bx.addEventListener('dragover',function(e){if(hasImg(e)){e.preventDefault();dz.c
 bx.addEventListener('dragleave',function(){dz.classList.remove('on')});
 bx.addEventListener('drop',function(e){dz.classList.remove('on');var fs=[].filter.call(e.dataTransfer.files||[],function(f){return /^image\//.test(f.type)});
 if(fs.length){e.preventDefault();fs.forEach(function(f){atAdd(k,f)})}})});
-// Clear empties everything (the chosen save folder stays)
-function atClear(){['at_v','at_b','at_m','at_d'].forEach(function(i){$(i).value=''});IM.m=[];IM.d=[];atShow('m');atShow('d');
-try{localStorage.removeItem('att_v');localStorage.removeItem('att_b')}catch(e){}atStatus('')}
+// Clear empties SHIPPING MARK and DESCRIPTION (text and pictures) for the next B/L; VESSEL and BL NO. stay remembered
+function atClear(){$('at_m').value='';$('at_d').value='';IM.m=[];IM.d=[];atShow('m');atShow('d');atStatus('')}
 
 // ---------- the sheet ----------
 // drawn at 2x and shown at half size (transform), so a browser "minimum font size" setting cannot enlarge the text:
